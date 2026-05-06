@@ -1,56 +1,70 @@
-# Mealy-Overlapping-Sequence
-//This project implements a Mealy-type Finite State Machine (FSM) in Verilog to detect a specific binary sequence in a serial input stream. The design supports overlapping sequences, meaning it can immediately reuse part of a previously detected pattern to identify the next occurrence without resetting.  
 
+# Mealy Overlapping Sequence Detector (Verilog)
 
-// CODE STARTS HERE
-`timescale 1ns / 1ps
+## Overview
+This project implements a Mealy Finite State Machine (FSM) in Verilog to detect a specific binary sequence in a serial input stream. The design supports overlapping sequence detection, allowing continuous detection without resetting the state machine.
 
-module mealy_101_overlapp(
-    input clk,
-    input reset,
-    input x,
-    output reg y
-);
+The project was developed and simulated using Xilinx Vivado.
 
-    reg [1:0] state, next_state;
+##  Features
+- Mealy FSM design  
+- Overlapping sequence detection  
+- Real-time output generation (output depends on current state and input)  
+- Efficient state transitions  
+- Simulation and verification using testbench  
 
-    // State register
-    always @(posedge clk or posedge reset) begin
-        if (reset)
-            state <= 2'b00;
-        else
-            state <= next_state;
-    end
+---
 
-    // Next state + output logic (Mealy)
-    always @(*) begin
-        y = 0; // default
+## How It Works
+- The FSM reads one bit at a time from the input stream  
+- State transitions occur based on the current state and input  
+- When the target sequence is detected, the output is asserted (`1`)  
+- Overlapping allows reuse of previous bits to detect consecutive patterns  
 
-        case(state)
+---
 
-            2'b00: begin
-                if (x) next_state = 2'b01;
-                else   next_state = 2'b00;
-            end
+## Tools & Technologies
+- Verilog HDL  
+- Xilinx Vivado  
+- Digital Design (FSM concepts)  
 
-            2'b01: begin
-                if (x) next_state = 2'b01;
-                else   next_state = 2'b10;
-            end
+---
 
-            2'b10: begin
-                if (x) begin
-                    next_state = 2'b01;
-                    y = 1;   // OUTPUT HERE
-                end
-                else begin
-                    next_state = 2'b00;
-                end
-            end
+## Project Structure
+- `mealy_seq_detector.v` → Main Verilog module  
+- `testbench.v` → Testbench for simulation  
+- `simulation_results` → Waveforms/screenshots 
 
-            default: next_state = 2'b00;
+---
 
-        endcase
-    end
+##  How to Run
+1. Open project in Vivado  
+2. Add Verilog design file and testbench  
+3. Run simulation  
+4. Observe waveform to verify sequence detection  
 
-endmodule
+---
+
+## Example
+For an input sequence:
+If the target sequence is `1011`, the detector will identify overlapping occurrences without resetting.
+
+---
+
+## What I Learned
+- Difference between Mealy and Moore FSM  
+- State transition design  
+- Handling overlapping sequences  
+- Writing and testing Verilog modules  
+
+---
+
+## Future Improvements
+- Implement Moore FSM version for comparison  
+- Extend design for configurable sequence detection  
+- Synthesize on FPGA hardware  
+
+---
+
+## Author
+Linga
